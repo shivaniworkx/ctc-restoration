@@ -8,6 +8,14 @@ import {
   Search,
   Sparkles,
   AlertTriangle,
+  Home,
+  Building2,
+  Clock,
+  CloudRain,
+  Wrench,
+  Waves,
+  ThermometerSun,
+  CheckCircle2,
 } from 'lucide-react';
 import { BUSINESS } from '@/data/business';
 import { SERVICES, CITIES, serviceCityPath } from '@/data/servicesAndCities';
@@ -41,6 +49,22 @@ const faqs = [
   {
     q: 'Can I schedule service online?',
     a: 'No. CTC Restoration handles every request directly by phone so you can speak with our team about your property, ask questions, and arrange next steps in one conversation.',
+  },
+  {
+    q: 'Do you work with both homes and commercial properties?',
+    a: 'Yes. We assist homeowners, landlords, property managers, and commercial business owners across Phoenix and the surrounding Valley cities.',
+  },
+  {
+    q: 'What should I do right after discovering water damage?',
+    a: 'If it is safe to do so, shut off the water source, avoid standing water near electrical outlets, move small valuables to a dry area, and call (602) 579-6119 right away.',
+  },
+  {
+    q: 'Does Phoenix monsoon season cause hidden water damage?',
+    a: 'Yes. Heavy monsoon rain and wind can push water under roof tiles, around stucco penetrations, and through window seals, soaking insulation and drywall before stains appear.',
+  },
+  {
+    q: 'What types of water damage do you handle?',
+    a: 'We handle clean water from burst pipes and supply lines, gray water from appliances and AC condensate lines, and storm or floodwater intrusion.',
   },
 ];
 
@@ -83,6 +107,52 @@ const warningSigns = [
   {
     title: 'Musty odors',
     body: 'A persistent damp smell usually means hidden moisture in padding, wall cavities, or under flooring that never fully dried.',
+  },
+];
+
+const commonCauses = [
+  {
+    icon: CloudRain,
+    title: 'Monsoon Storms & Roof Leaks',
+    body: 'Seasonal desert storms bring sudden downpours and high winds that overwhelm gutters, flashings, and flat roofs.',
+  },
+  {
+    icon: Wrench,
+    title: 'Burst & Aging Supply Lines',
+    body: 'Braided hoses, copper pinhole leaks, and corroded valves under sinks or behind walls can release gallons per minute.',
+  },
+  {
+    icon: Waves,
+    title: 'Appliance & Water Heater Failures',
+    body: 'Washing machines, dishwashers, refrigerators, and failing water heaters are among the most frequent sources of indoor flooding.',
+  },
+  {
+    icon: ThermometerSun,
+    title: 'HVAC & Condensate Backups',
+    body: 'In Arizona’s heat, air conditioners run nonstop. Clogged condensate drain lines can overflow into attics, ceilings, and closets.',
+  },
+];
+
+const damageTimeline = [
+  {
+    time: 'Within Minutes',
+    title: 'Water spreads rapidly',
+    body: 'Standing water seeps into carpet, padding, baseboards, and subfloors, wicking upward into porous drywall.',
+  },
+  {
+    time: 'Within Hours',
+    title: 'Materials begin to swell',
+    body: 'Drywall softens, wood flooring starts to cup or warp, and furniture finishes can stain or delaminate.',
+  },
+  {
+    time: '24 to 48 Hours',
+    title: 'Odors and microbial risk rise',
+    body: 'Trapped moisture in wall cavities and under flooring creates musty odors and conditions where mold can begin to develop.',
+  },
+  {
+    time: 'Beyond 48 Hours',
+    title: 'Structural & repair scope grows',
+    body: 'Prolonged saturation weakens framing, ruins insulation, and turns a manageable drying job into a larger reconstruction project.',
   },
 ];
 
@@ -281,6 +351,108 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Residential & Commercial */}
+      <section className="bg-mist py-16 lg:py-24">
+        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wider text-pro">
+              Who We Help
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+              Residential &amp; Commercial Water Damage Restoration
+            </h2>
+            <p className="mt-3 text-lg text-slate-600">
+              Whether water is affecting a family home or a commercial building, CTC Restoration
+              helps property owners across Phoenix recover quickly and thoroughly.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-card">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-mist text-pro">
+                <Home className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-display text-2xl font-bold text-navy">
+                Homeowners &amp; Residential Properties
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                From kitchen supply line leaks to flooded garages and lower levels, we help
+                protect your home’s structure, flooring, and personal spaces.
+              </p>
+              <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
+                {[
+                  'Single-family homes, townhomes, and condos',
+                  'Burst pipes, water heater leaks, and appliance overflows',
+                  'Carpet, hardwood, drywall, and baseboard drying',
+                  'Direct communication so you know what to expect',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-pro" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-card">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-mist text-pro">
+                <Building2 className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-display text-2xl font-bold text-navy">
+                Businesses &amp; Commercial Properties
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                Downtime costs your business. We work with commercial property owners and
+                managers to address water intrusion and restore safe, usable spaces.
+              </p>
+              <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
+                {[
+                  'Offices, retail suites, warehouses, and multi-unit buildings',
+                  'Roof leaks, plumbing backups, and sprinkler or pipe breaks',
+                  'Targeted drying to minimize disruption to operations',
+                  'Single point of contact by phone at ' + BUSINESS.phoneDisplay,
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-pro" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Common Causes in Phoenix */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-wider text-pro">
+              Common Causes
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+              Frequent Sources of Water Damage in Arizona
+            </h2>
+            <p className="mt-3 text-lg text-slate-600">
+              Desert homes and commercial buildings face distinct water risks — from summer
+              monsoons to year-round air conditioning use.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {commonCauses.map((cause) => (
+              <div
+                key={cause.title}
+                className="rounded-2xl border border-slate-200 bg-mist p-6"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-white text-pro shadow-sm">
+                  <cause.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-semibold text-navy">{cause.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{cause.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Warning signs */}
       <section className="bg-navy py-16 lg:py-24">
         <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
@@ -302,6 +474,39 @@ export default function HomePage() {
                 <AlertTriangle className="h-6 w-6 text-aqua" aria-hidden="true" />
                 <h3 className="mt-3 font-semibold text-white">{sign.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{sign.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Water Damage Timeline */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wider text-pro">
+              Why Timing Matters
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+              What Happens When Water Is Left Unattended
+            </h2>
+            <p className="mt-3 text-lg text-slate-600">
+              Water damage progresses quickly. Calling early helps limit structural impact and
+              keeps restoration straightforward.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {damageTimeline.map((item) => (
+              <div
+                key={item.time}
+                className="rounded-2xl border border-slate-200 bg-mist p-6"
+              >
+                <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-pro shadow-sm">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  {item.time}
+                </div>
+                <h3 className="mt-4 font-semibold text-navy">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</p>
               </div>
             ))}
           </div>
