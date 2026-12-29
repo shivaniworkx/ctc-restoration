@@ -73,3 +73,12 @@ export function localBusinessSchema() {
     description: `${BUSINESS.name} is a water damage restoration service located in Phoenix, Arizona.`,
   };
 }
+
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: BUSINESS.name,
+    url: BUSINESS.siteUrl,
+  };
+}

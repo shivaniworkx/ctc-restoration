@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { BUSINESS } from '@/data/business';
 import { SERVICES, CITIES, serviceCityPath } from '@/data/servicesAndCities';
-import { applySeo, localBusinessSchema } from '@/lib/seo';
+import { applySeo, localBusinessSchema, websiteSchema } from '@/lib/seo';
 import { CallNowCta } from '@/components/Cta';
 
 const HERO_IMG =
@@ -158,11 +158,11 @@ const damageTimeline = [
 
 export default function HomePage() {
   applySeo({
-    title: 'Water Damage Restoration in Phoenix, AZ | CTC Restoration',
+    title: 'Water Damage Restoration Phoenix AZ | CTC Restoration',
     description:
-      'CTC Restoration is a water damage restoration service in Phoenix, Arizona. Water removal, structural drying, cleanup, and repairs across the Valley. Call (602) 579-6119.',
+      'Need water damage restoration in Phoenix, AZ? Contact CTC Restoration for emergency water cleanup, extraction, structural drying and commercial restoration. Call today.',
     path: '/',
-    jsonLd: localBusinessSchema(),
+    jsonLd: [localBusinessSchema(), websiteSchema()],
   });
 
   return (
@@ -183,11 +183,13 @@ export default function HomePage() {
               Phoenix, Arizona
             </p>
             <h1 className="mt-5 font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-              Professional Water Damage Restoration Services in Arizona
+              Water Damage Restoration in Phoenix, AZ
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-200 sm:text-xl">
-              When water damage affects your property, contact CTC Restoration to discuss your
-              restoration needs and available services.
+              When unexpected water damage affects your home or commercial property, quick action
+              can help limit further damage. CTC Restoration provides professional water damage
+              cleanup, water extraction, structural drying and restoration services in Phoenix,
+              Arizona.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
@@ -195,13 +197,13 @@ export default function HomePage() {
                 className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-pro px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all hover:bg-pro-light hover:shadow-xl"
               >
                 <Phone className="h-5 w-5" aria-hidden="true" />
-                Call {BUSINESS.phoneDisplay}
+                Call CTC Restoration
               </a>
               <Link
-                to="/services"
+                to="/contact"
                 className="inline-flex items-center justify-center rounded-xl border border-white/30 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white/10"
               >
-                Explore Our Services
+                Request a Restoration Estimate
               </Link>
             </div>
           </div>
