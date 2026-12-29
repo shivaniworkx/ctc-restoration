@@ -205,6 +205,36 @@ export default function ServiceLocationPage() {
               ))}
             </div>
           </div>
+          <div className="mt-10 rounded-2xl border border-slate-200 bg-mist p-8">
+            <h2 className="font-display text-xl font-bold text-navy">
+              Frequently Asked Questions — {service.name} in {city.name}
+            </h2>
+            <div className="mt-5 grid gap-6 md:grid-cols-2">
+              {[
+                {
+                  q: `How quickly should water damage in ${city.name} be addressed?`,
+                  a: 'Water damage should be assessed as soon as possible. Delays allow moisture to spread into drywall, subfloors, and framing.',
+                },
+                {
+                  q: 'Does CTC Restoration provide emergency water damage services?',
+                  a: `Call ${BUSINESS.phoneDisplay} directly to speak with our team and confirm current dispatch availability for ${city.name}.`,
+                },
+                {
+                  q: 'Can water damage affect walls and ceilings?',
+                  a: 'Yes. Water travels through building materials and can affect drywall, insulation, ceilings, and flooring even when surface water is gone.',
+                },
+                {
+                  q: 'Does insurance cover water damage restoration?',
+                  a: 'Coverage depends on the cause of damage, policy terms, exclusions, and individual circumstances. Review your policy with your insurer.',
+                },
+              ].map((faq) => (
+                <div key={faq.q} className="rounded-xl bg-white p-5 shadow-sm">
+                  <h3 className="font-semibold text-navy">{faq.q}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
           <CallNowCta
             className="mt-10"
             heading={`Need ${service.name} in ${city.name}?`}

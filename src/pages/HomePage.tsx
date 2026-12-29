@@ -16,6 +16,9 @@ import {
   Waves,
   ThermometerSun,
   CheckCircle2,
+  Flame,
+  Hammer,
+  ShieldAlert,
 } from 'lucide-react';
 import { BUSINESS } from '@/data/business';
 import { SERVICES, CITIES, serviceCityPath } from '@/data/servicesAndCities';
@@ -314,6 +317,59 @@ export default function HomePage() {
             </Link>
             .
           </p>
+        </div>
+      </section>
+
+      {/* Additional Restoration Services */}
+      <section className="bg-mist py-16 lg:py-24">
+        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wider text-pro">
+              Full-Service Capabilities
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl">
+              Additional Restoration &amp; Cleanup Services
+            </h2>
+            <p className="mt-3 text-lg text-slate-600">
+              Beyond water damage restoration, CTC Restoration supports Phoenix property owners
+              with broader disaster recovery, remediation, and commercial cleanup services.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: Flame,
+                title: 'Fire & Smoke Damage',
+                body: 'Soot removal, odor control, and structural cleanup after residential or commercial fire incidents.',
+              },
+              {
+                icon: ShieldAlert,
+                title: 'Mold Removal & Remediation',
+                body: 'Containment, removal, and moisture control when dampness leads to indoor mold growth.',
+              },
+              {
+                icon: Hammer,
+                title: 'Demolition & Tear-Out',
+                body: 'Controlled removal of unsalvageable drywall, flooring, and damaged building materials.',
+              },
+              {
+                icon: Building2,
+                title: 'Emergency & Biohazard Cleanup',
+                body: 'Prompt commercial restoration, emergency board-up, and specialized biohazard handling.',
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-mist text-pro">
+                  <item.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-semibold text-navy">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
