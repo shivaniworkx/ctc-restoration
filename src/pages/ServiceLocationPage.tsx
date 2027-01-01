@@ -18,8 +18,40 @@ export default function ServiceLocationPage() {
   if (!service || !city) return <NotFoundPage />;
 
   const path = serviceCityPath(service.slug, city.slug);
-  const title = `${service.name} in ${city.name}, AZ | CTC Restoration`;
-  const description = `${service.name} in ${city.name}, AZ from CTC Restoration. ${service.tagline} Call (602) 579-6119 to speak with our team.`;
+
+  const PAGE_OVERRIDES: Record<string, { title: string; description: string }> = {
+    '/water-damage-restoration-chandler-az': {
+      title: 'Water Damage Restoration Chandler AZ | CTC Restoration',
+      description:
+        'Need water damage restoration in Chandler, AZ? CTC Restoration handles water extraction, structural drying, cleanup & repairs for homes and businesses. Call (602) 579-6119.',
+    },
+    '/water-extraction-chandler-az': {
+      title: 'Water Extraction Chandler AZ | Standing Water Removal',
+      description:
+        'Fast water extraction in Chandler, AZ. CTC Restoration removes standing water, dries soaked flooring and drywall, and helps prevent mold. Call (602) 579-6119.',
+    },
+    '/water-removal-mesa-az': {
+      title: 'Water Removal & Mitigation Mesa AZ | CTC Restoration',
+      description:
+        'Water removal and water mitigation in Mesa, AZ. Speak directly with CTC Restoration for standing water removal, structural drying & cleanup. Call (602) 579-6119.',
+    },
+    '/water-extraction-mesa-az': {
+      title: 'Water Extraction Company Mesa AZ | CTC Restoration',
+      description:
+        'Looking for a water extraction company in Mesa, AZ? CTC Restoration provides thorough water extraction, moisture control & drying. Call (602) 579-6119.',
+    },
+    '/water-extraction-phoenix-az': {
+      title: 'Water Extraction Services Phoenix AZ | CTC Restoration',
+      description:
+        'Professional water extraction services in Phoenix, AZ for burst pipes, floods & appliance leaks. Residential and commercial support. Call (602) 579-6119.',
+    },
+  };
+
+  const override = PAGE_OVERRIDES[path];
+  const title = override?.title ?? `${service.name} in ${city.name}, AZ | CTC Restoration`;
+  const description =
+    override?.description ??
+    `${service.name} in ${city.name}, AZ from CTC Restoration. ${service.tagline} Call (602) 579-6119 to speak with our team.`;
 
   applySeo({
     title,
