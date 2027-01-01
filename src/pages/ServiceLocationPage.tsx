@@ -45,6 +45,31 @@ export default function ServiceLocationPage() {
       description:
         'Professional water extraction services in Phoenix, AZ for burst pipes, floods & appliance leaks. Residential and commercial support. Call (602) 579-6119.',
     },
+    '/water-damage-restoration-mesa-az': {
+      title: 'Water Damage Restoration Mesa AZ | CTC Restoration',
+      description:
+        'Trusted water damage restoration in Mesa, AZ. Water cleanup, water mitigation, structural drying & repairs for homes and businesses. Call (602) 579-6119.',
+    },
+    '/water-removal-chandler-az': {
+      title: 'Water Removal Chandler AZ | Standing Water Cleanup',
+      description:
+        'Emergency water removal in Chandler, AZ. CTC Restoration removes standing water from burst pipes, floods & appliance leaks. Call (602) 579-6119.',
+    },
+    '/water-damage-repair-chandler-az': {
+      title: 'Water Damage Repair Chandler AZ | CTC Restoration',
+      description:
+        'Water damage repair in Chandler, AZ for drywall, ceilings, floors & framing. Speak directly with CTC Restoration at (602) 579-6119.',
+    },
+    '/water-damage-restoration-scottsdale-az': {
+      title: 'Water Damage Restoration Scottsdale AZ | CTC Restoration',
+      description:
+        'Water damage restoration in Scottsdale, AZ. Complete water cleanup, extraction, structural drying & repair services. Call (602) 579-6119.',
+    },
+    '/water-damage-restoration-gilbert-az': {
+      title: 'Water Damage Restoration Gilbert AZ | CTC Restoration',
+      description:
+        'Water damage restoration in Gilbert, AZ. Fast water extraction, structural drying & cleanup for residential and commercial properties. Call (602) 579-6119.',
+    },
   };
 
   const override = PAGE_OVERRIDES[path];
